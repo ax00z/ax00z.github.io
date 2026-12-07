@@ -8,99 +8,277 @@ const posts = (await getCollection('blog'))
   .slice(0, 5);
 
 const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
-
-const stats = [
-  { value: 25, prefix: '-', suffix: '%', label: 'SQL query latency', note: 'Dubai fintech, PostgreSQL' },
-  { value: 40, prefix: '-', suffix: '%', label: 'Dataset noise', note: '12-language cleaning pipelines' },
-  { value: 90, prefix: '-', suffix: '%', label: 'Report prep time', note: 'Automated pandas reporting' },
-  { value: 3, prefix: '', suffix: '', label: 'Fluent languages', note: 'Arabic, English, Farsi' },
-];
 ---
 
 <BaseLayout title="Amir Ranjbar">
   <section class="hero">
-    <div class="hero-top reveal">
-      <p class="hero-label">Amir Ranjbar &middot; Toronto &amp; Dubai</p>
-      <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Open to data analyst roles</span>
-    </div>
-    <h1 class="reveal">Data analyst. I build tools that find patterns in messy data.</h1>
-    <p class="hero-text reveal">
-      Computer Science graduate working with SQL, Python and dashboards. I like the investigative
-      side of data: cleaning messy inputs, connecting records, and turning them into reports people
-      can act on. Fluent in Arabic, English and Farsi.
-    </p>
-    <div class="hero-ext reveal">
-      <a href="https://github.com/ax00z" target="_blank" rel="noopener">↗ GitHub</a>
-      <a href="mailto:a77ranjbar@gmail.com">↗ Email</a>
-      <button class="copy-btn" type="button" data-copy="a77ranjbar@gmail.com" aria-live="polite">Copy email</button>
-    </div>
-  </section>
-
-  <section class="stats reveal" aria-label="Results">
-    {stats.map(s => (
-      <div class="stat">
-        <div class="stat-value">{s.prefix}<span class="count" data-to={s.value}>{s.value}</span>{s.suffix}</div>
-        <div class="stat-label">{s.label}</div>
-        <div class="stat-note">{s.note}</div>
+    <div>
+      <h1 class="hero-name">Amir Ranjbar</h1>
+      <p class="hero-name-ar" lang="ar" dir="rtl">أمير رنجبر</p>
+      <p class="hero-text">
+        I'm a data analyst based between <strong>Toronto and Dubai</strong>. I take messy public
+        data and turn it into maps, dashboards and reports people can use. The map here is one
+        of them: every reported car and bike theft in Toronto from Locktrace's latest data.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="mailto:a77ranjbar@gmail.com">Email me</a>
+        <button class="btn btn-ghost" type="button" data-copy="a77ranjbar@gmail.com">Copy email</button>
+        <a class="btn btn-ghost" href="https://github.com/ax00z" target="_blank" rel="noopener">GitHub</a>
       </div>
-    ))}
+    </div>
+
+    <figure>
+      <div class="map" id="map">
+        <canvas id="map-canvas" role="img" aria-label="Map of reported car and bike thefts in Toronto"></canvas>
+        <span class="map-lake">Lake Ontario</span>
+        <div class="map-tip" id="map-tip" role="status"></div>
+      </div>
+      <figcaption class="map-caption">
+        <span class="map-readout" id="map-readout">Loading Toronto theft data</span>
+        <span class="legend">
+          <span class="key key-car"><span>Car</span></span>
+          <span class="key key-bike"><span>Bike</span></span>
+        </span>
+      </figcaption>
+    </figure>
   </section>
 
-  <section class="gap-top">
-    <div class="section-head reveal">Current projects</div>
-    <div class="proj-grid">
-      <article class="proj-card reveal">
-        <div class="proj-card-top">
-          <h3>Locktrace</h3>
-          <span class="status status-active"><span class="pill-dot" aria-hidden="true"></span>Live</span>
+  <section class="wide work">
+    <h2>What I've built</h2>
+
+    <article class="work-item">
+      <div>
+        <h3>Locktrace</h3>
+        <p class="work-stack">Python, React, TypeScript, GitHub Actions</p>
+        <p>
+          A fast way to see where cars and bikes get stolen in Toronto, without digging through a GIS
+          portal. A Python scraper pulls Toronto Police open data every day, cleans it and publishes
+          it as static files. The dashboard maps each incident with charts and filters, and redeploys
+          itself with no server to run.
+        </p>
+        <div class="work-links">
+          <a href="https://ax00z.github.io/Locktrace/" target="_blank" rel="noopener">Open the dashboard</a>
+          <a href="https://github.com/ax00z/Locktrace" target="_blank" rel="noopener">Read the code</a>
         </div>
-        <p>Public dashboard of Toronto auto and bicycle thefts from the last three months. A Python scraper pulls Toronto Police open data every day, and a React front end maps it with charts and filterable tables.</p>
-        <div class="tags">
-          <span class="tag">python</span>
-          <span class="tag">react</span>
-          <span class="tag">typescript</span>
-          <span class="tag">github actions</span>
+      </div>
+      <figure class="hours">
+        <svg id="hours" viewBox="0 0 360 150" role="img" aria-label="Thefts per day"></svg>
+        <figcaption id="hours-caption">Thefts per day, from the same data.</figcaption>
+      </figure>
+    </article>
+
+    <article class="work-item">
+      <div>
+        <h3>Threadline</h3>
+        <p class="work-stack">Python, FastAPI, NetworkX, DuckDB, SvelteKit, Rust</p>
+        <p>
+          An analysis tool for seized message exports. Investigators drop in a WhatsApp, Telegram or
+          CSV export and get a searchable message log, a network graph of who talks to whom, and a
+          timeline of each relationship. Still in progress.
+        </p>
+        <div class="work-links">
+          <a href="https://github.com/ax00z/Threadline" target="_blank" rel="noopener">Read the code</a>
         </div>
-        <div class="card-links">
-          <a href="https://ax00z.github.io/Locktrace/" target="_blank" rel="noopener">Live demo ↗</a>
-          <a href="https://github.com/ax00z/Locktrace" target="_blank" rel="noopener">Code ↗</a>
-        </div>
-      </article>
-      <article class="proj-card reveal">
-        <div class="proj-card-top">
-          <h3>Threadline</h3>
-          <span class="status status-soon">In progress</span>
-        </div>
-        <p>Network analysis for seized message exports. Drop in WhatsApp, Telegram or CSV data and get a searchable log, a network graph, entity extraction, anomaly flags and a SQL console.</p>
-        <div class="tags">
-          <span class="tag">python</span>
-          <span class="tag">fastapi</span>
-          <span class="tag">networkx</span>
-          <span class="tag">duckdb</span>
-          <span class="tag">sveltekit</span>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/ax00z/Threadline" target="_blank" rel="noopener">Code ↗</a>
-        </div>
-      </article>
-    </div>
-    <div class="hero-ext">
-      <a href="/projects/">Projects and experience →</a>
-    </div>
+      </div>
+      <ul class="facts">
+        <li>Reads WhatsApp, Telegram and CSV exports from forensic tools</li>
+        <li>Ranks contacts by centrality and finds communities</li>
+        <li>Pulls out phones, emails, amounts, wallets and places</li>
+        <li>Flags activity bursts and off-hours messaging</li>
+        <li>Hash-chains every message so tampering shows up</li>
+      </ul>
+    </article>
   </section>
 
-  <section class="gap-top gap-bot">
-    <div class="section-head reveal">Recent writing</div>
+  <section class="record gap-top">
+    <h2>Track record</h2>
+    <ul class="record-list">
+      <li>
+        <span class="record-year">2025 to 2026</span>
+        <span><b>RWS Group / TrainAI</b><span class="what">Freelance data quality work. Reviewed high-volume datasets in Arabic, English and Farsi against strict quality rules.</span></span>
+      </li>
+      <li>
+        <span class="record-year">2023</span>
+        <span><b>RWS Group</b><span class="what">NLP engineer intern. Built Python cleaning pipelines for 12 languages that cut dataset noise by <span class="num">40%</span>.</span></span>
+      </li>
+      <li>
+        <span class="record-year">2022</span>
+        <span><b>Pyypl, Dubai</b><span class="what">Full-stack and database intern at a fintech. Tuned PostgreSQL queries to cut latency by <span class="num">25%</span> and database load by <span class="num">10%</span>.</span></span>
+      </li>
+      <li>
+        <span class="record-year">2020 to 2025</span>
+        <span><b>Toronto Metropolitan University</b><span class="what">BSc (Honours) in Computer Science.</span></span>
+      </li>
+    </ul>
+    <a class="more" href="/projects/">Full projects and experience</a>
+  </section>
+
+  <section class="writing gap-top">
+    <h2>Writing</h2>
     <div class="posts">
       {posts.map(p => (
-        <a href={`/blog/${p.slug}/`} class="post-row reveal">
+        <a href={`/blog/${p.slug}/`} class="post-row">
           <span class="post-row-title">{p.data.title}</span>
           <span class="post-row-date">{fmt(p.data.date)}</span>
         </a>
       ))}
     </div>
-    <div class="hero-ext">
-      <a href="/blog/">All posts →</a>
-    </div>
+    <a class="more" href="/blog/">All posts</a>
   </section>
+
+  <section class="contact gap-top gap-bot">
+    <h2>Get in touch</h2>
+    <p>Open to data analyst roles in Dubai and Toronto.</p>
+    <a class="email-big" href="mailto:a77ranjbar@gmail.com">a77ranjbar@gmail.com</a>
+    <div><button class="btn btn-ghost" type="button" data-copy="a77ranjbar@gmail.com">Copy email</button></div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var SOURCES = [
+        'https://raw.githubusercontent.com/ax00z/Locktrace/main/public/data/locktrace_live.json',
+        '/data/locktrace_live.json'
+      ];
+      var BOUNDS = { latMin: 43.575, latMax: 43.86, lngMin: -79.645, lngMax: -79.11 };
+      var KX = Math.cos(43.7 * Math.PI / 180);
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+      var wrap = document.getElementById('map');
+      var canvas = document.getElementById('map-canvas');
+      var tip = document.getElementById('map-tip');
+      var readout = document.getElementById('map-readout');
+      var ctx = canvas.getContext('2d');
+      var data = [], pts = [], shown = 0, W = 0, H = 0;
+
+      function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+      function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+      function dayLabel(d) { var p = d.split('-'); return months[+p[1] - 1] + ' ' + (+p[2]); }
+      function hourLabel(h) { return (h % 12 === 0 ? 12 : h % 12) + (h < 12 ? ' am' : ' pm'); }
+      function place(n) { return (n || '').replace(/\s*\(\d+\)\s*$/, ''); }
+
+      function size() {
+        var r = wrap.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        W = r.width; H = r.height;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var spanX = (BOUNDS.lngMax - BOUNDS.lngMin) * KX, spanY = BOUNDS.latMax - BOUNDS.latMin;
+        var pad = 18, s = Math.min((W - pad * 2) / spanX, (H - pad * 2 - 20) / spanY);
+        var ox = (W - spanX * s) / 2, oy = (H - 20 - spanY * s) / 2;
+        pts = data.map(function (d) {
+          return { x: ox + (d.lng - BOUNDS.lngMin) * KX * s, y: oy + (BOUNDS.latMax - d.lat) * s, d: d };
+        });
+      }
+
+      function draw(n) {
+        ctx.clearRect(0, 0, W, H);
+        var dark = isDark(), car = css('--car'), bike = css('--bike');
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        for (var i = 0; i < n; i++) {
+          var p = pts[i], c = p.d.type === 'bike' ? bike : car;
+          if (dark) {
+            ctx.globalAlpha = 0.12; ctx.fillStyle = c;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 6.283); ctx.fill();
+          }
+          ctx.globalAlpha = dark ? 0.95 : 0.8; ctx.fillStyle = c;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 6.283); ctx.fill();
+        }
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      }
+
+      function summary() {
+        var cars = data.filter(function (d) { return d.type !== 'bike'; }).length;
+        var first = data[0].date, last = data[data.length - 1].date;
+        readout.textContent = data.length + ' thefts reported ' + dayLabel(first) + ' to ' + dayLabel(last) + ', ' +
+          last.slice(0, 4) + '. ' + cars + ' cars, ' + (data.length - cars) + ' bikes. Hover or tap a dot.';
+      }
+
+      function replay() {
+        if (reduce) { shown = data.length; draw(shown); summary(); return; }
+        var t0 = null, dur = 2400;
+        function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1);
+          shown = Math.max(1, Math.round(data.length * p));
+          draw(shown);
+          readout.textContent = dayLabel(data[shown - 1].date) + '  ' + shown + ' thefts';
+          if (p < 1) requestAnimationFrame(step); else summary();
+        }
+        requestAnimationFrame(step);
+      }
+
+      function nearest(mx, my) {
+        var best = null, bd = 100;
+        for (var i = 0; i < shown; i++) {
+          var dx = pts[i].x - mx, dy = pts[i].y - my, dd = dx * dx + dy * dy;
+          if (dd < bd) { bd = dd; best = pts[i]; }
+        }
+        return best;
+      }
+
+      function showTip(e) {
+        var r = canvas.getBoundingClientRect();
+        var p = nearest(e.clientX - r.left, e.clientY - r.top);
+        if (!p) { tip.classList.remove('show'); return; }
+        var d = p.d;
+        tip.innerHTML = '<b>' + (d.type === 'bike' ? 'Bike theft' : 'Car theft') + '</b><br>' +
+          dayLabel(d.date) + ', ' + d.date.slice(0, 4) + '<br>' +
+          place(d.neighbourhood) + (d.premiseType ? '<br>' + d.premiseType : '');
+        tip.style.left = Math.min(Math.max(p.x, 115), W - 115) + 'px';
+        tip.style.top = p.y + 'px';
+        tip.classList.add('show');
+      }
+
+      function hours() {
+        var svg = document.getElementById('hours'), cap = document.getElementById('hours-caption');
+        if (!svg) return;
+        // Thefts per day across the data's date range
+        var start = new Date(data[0].date + 'T00:00:00Z'), end = new Date(data[data.length - 1].date + 'T00:00:00Z');
+        var days = [], idx = {};
+        for (var t = start.getTime(); t <= end.getTime(); t += 864e5) {
+          var key = new Date(t).toISOString().slice(0, 10);
+          idx[key] = days.length; days.push({ key: key, car: 0, bike: 0 });
+        }
+        data.forEach(function (d) { var i = idx[d.date]; if (i !== undefined) days[i][d.type === 'bike' ? 'bike' : 'car']++; });
+        var max = 0, peak = days[0];
+        days.forEach(function (d) { var s = d.car + d.bike; if (s > max) { max = s; peak = d; } });
+        var bw = 360 / days.length, base = 125, h = 110, out = '';
+        days.forEach(function (d, i) {
+          var hc = d.car / max * h, hb = d.bike / max * h, x = i * bw + 1, w = Math.max(bw - 2, 1);
+          out += '<rect x="' + x + '" y="' + (base - hc) + '" width="' + w + '" height="' + hc + '" fill="var(--car)" rx="1"/>';
+          out += '<rect x="' + x + '" y="' + (base - hc - hb) + '" width="' + w + '" height="' + hb + '" fill="var(--bike)" rx="1"/>';
+        });
+        var first = days[0].key, last = days[days.length - 1].key;
+        out += '<text x="1" y="145" font-size="10" fill="var(--text-3)" font-family="IBM Plex Mono, monospace">' + dayLabel(first) + '</text>';
+        out += '<text x="359" y="145" text-anchor="end" font-size="10" fill="var(--text-3)" font-family="IBM Plex Mono, monospace">' + dayLabel(last) + '</text>';
+        out += '<line x1="0" x2="360" y1="' + (base + 0.5) + '" y2="' + (base + 0.5) + '" stroke="var(--line)"/>';
+        svg.innerHTML = out;
+        svg.setAttribute('aria-label', 'Thefts per day');
+        cap.textContent = 'Thefts per day, same data. Busiest day: ' + dayLabel(peak.key) + ', with ' + max + '.';
+      }
+
+      function load(i) {
+        if (i >= SOURCES.length) { readout.textContent = 'Theft data is unavailable right now.'; return; }
+        fetch(SOURCES[i], { cache: 'no-cache' })
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (rows) {
+            data = rows.filter(function (d) {
+              return d && d.lat >= BOUNDS.latMin && d.lat <= BOUNDS.latMax && d.lng >= BOUNDS.lngMin && d.lng <= BOUNDS.lngMax && d.date;
+            }).sort(function (a, b) { return (a.date + String(a.hour).padStart(2, '0')).localeCompare(b.date + String(b.hour).padStart(2, '0')); });
+            if (!data.length) throw 0;
+            size(); replay(); hours();
+          })
+          .catch(function () { load(i + 1); });
+      }
+
+      canvas.addEventListener('mousemove', showTip);
+      canvas.addEventListener('click', showTip);
+      canvas.addEventListener('mouseleave', function () { tip.classList.remove('show'); });
+      window.addEventListener('resize', function () { if (data.length) { size(); draw(shown); } });
+      new MutationObserver(function () { if (data.length) draw(shown); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      load(0);
+    })();
+  </script>
 </BaseLayout>

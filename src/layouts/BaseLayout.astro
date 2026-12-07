@@ -25,10 +25,10 @@ const full = title === 'Amir Ranjbar' ? title : `${title} - Amir Ranjbar`;
   <meta property="og:title" content={full} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#0e1a2b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans+Arabic:wght@500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <title>{full}</title>
   <script is:inline>
     (function(){
@@ -46,44 +46,6 @@ const full = title === 'Amir Ranjbar' ? title : `${title} - Amir Ranjbar`;
   <div class="toast" role="status" aria-live="polite"></div>
   <script is:inline>
     (function () {
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.documentElement.classList.add('js');
-
-      // Fade sections in as they scroll into view
-      var items = document.querySelectorAll('.reveal');
-      if (reduce || !('IntersectionObserver' in window)) {
-        items.forEach(function (el) { el.classList.add('in'); });
-      } else {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-          });
-        }, { rootMargin: '0px 0px -8% 0px' });
-        items.forEach(function (el) { io.observe(el); });
-      }
-
-      // Count the stat numbers up once they appear
-      var counts = document.querySelectorAll('.count[data-to]');
-      function run(el) {
-        var to = +el.getAttribute('data-to'), t0 = null, dur = 900;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(to * e);
-          if (p < 1) requestAnimationFrame(step);
-        }
-        el.textContent = '0';
-        requestAnimationFrame(step);
-      }
-      if (!reduce && 'IntersectionObserver' in window) {
-        var co = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { run(e.target); co.unobserve(e.target); }
-          });
-        }, { threshold: 0.6 });
-        counts.forEach(function (el) { co.observe(el); });
-      }
-
       // Copy email button
       var toast = document.querySelector('.toast'), timer;
       function say(msg) {
