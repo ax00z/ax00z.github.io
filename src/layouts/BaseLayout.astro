@@ -10,7 +10,7 @@ interface Props {
 
 const { 
   title, 
-  description = 'Amir Ranjbar - Software developer, data analysis, investigative tooling.' 
+  description = 'Amir Ranjbar, data analyst in Toronto and Dubai. SQL, Python, dashboards and investigative data tools. Fluent in Arabic, English and Farsi.'
 } = Astro.props;
 
 const full = title === 'Amir Ranjbar' ? title : `${title} - Amir Ranjbar`;
@@ -22,6 +22,13 @@ const full = title === 'Amir Ranjbar' ? title : `${title} - Amir Ranjbar`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <title>{full}</title>
   <script is:inline>
     (function(){
@@ -32,8 +39,82 @@ const full = title === 'Amir Ranjbar' ? title : `${title} - Amir Ranjbar`;
   </script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <Header />
-  <div class="wrap"><slot /></div>
+  <main class="wrap"><slot /></main>
   <Footer />
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script is:inline>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.classList.add('js');
+
+      // Fade sections in as they scroll into view
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      // Count the stat numbers up once they appear
+      var counts = document.querySelectorAll('.count[data-to]');
+      function run(el) {
+        var to = +el.getAttribute('data-to'), t0 = null, dur = 900;
+        function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(to * e);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      }
+      if (!reduce && 'IntersectionObserver' in window) {
+        var co = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { run(e.target); co.unobserve(e.target); }
+          });
+        }, { threshold: 0.6 });
+        counts.forEach(function (el) { co.observe(el); });
+      }
+
+      // Copy email button
+      var toast = document.querySelector('.toast'), timer;
+      function say(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      }
+      document.querySelectorAll('[data-copy]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(v).then(function () { say('Email copied'); }, function () { say(v); });
+          } else { say(v); }
+        });
+      });
+
+      // Reading progress bar on blog posts
+      var bar = document.querySelector('.progress');
+      if (bar && document.querySelector('article .prose')) {
+        bar.classList.add('on');
+        var update = function () {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+        };
+        document.addEventListener('scroll', update, { passive: true });
+        update();
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -1,83 +1,117 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  {
+    name: 'Locktrace',
+    status: 'Live',
+    active: true,
+    year: '2026',
+    body: 'A clean, fast view of Toronto auto and bicycle thefts from the last three months, without a clunky GIS portal. A Python scraper pulls Toronto Police open data from an ArcGIS REST API, cleans it and writes static JSON. A React front end maps the incidents with charts and filterable tables. GitHub Actions reruns the scraper daily and redeploys the site, so there is no server or database to maintain.',
+    tags: ['python', 'react', 'typescript', 'recharts', 'github actions'],
+    links: [
+      { label: 'Live demo', href: 'https://ax00z.github.io/Locktrace/' },
+      { label: 'Code', href: 'https://github.com/ax00z/Locktrace' },
+    ],
+  },
+  {
+    name: 'Threadline',
+    status: 'In progress',
+    active: false,
+    year: '2026',
+    body: 'Network analysis and timeline reconstruction for seized communication datasets. It parses WhatsApp, Telegram and CSV exports, then builds a searchable message log, a network graph with centrality and community detection, entity extraction, anomaly flags (bursts, off-hours messaging) and a DuckDB SQL console. Every message is hash-chained so tampering can be detected.',
+    tags: ['python', 'fastapi', 'networkx', 'duckdb', 'sveltekit', 'rust'],
+    links: [{ label: 'Code', href: 'https://github.com/ax00z/Threadline' }],
+  },
+];
+
+const jobs = [
+  {
+    when: 'May 2025 – June 2026',
+    where: 'RWS Group / TrainAI',
+    title: 'Multilingual AI & LLM Evaluation Specialist (Freelance)',
+    points: [
+      'Reviewed high-volume datasets against strict quality rules in Arabic, English and Farsi',
+      'Logged recurring errors and edge cases to make the data more reliable',
+    ],
+    tags: ['data quality', 'arabic', 'farsi'],
+  },
+  {
+    when: 'May – Sep 2023',
+    where: 'RWS Group',
+    title: 'Natural Language Processing Engineer Intern',
+    points: [
+      'Built Python cleaning pipelines for data in 12 languages, cutting dataset noise by 40%',
+      'Automated text extraction and intake, raising team throughput by 15%',
+    ],
+    tags: ['python', 'automation'],
+  },
+  {
+    when: 'May – Sep 2022',
+    where: 'Pyypl (Dubai)',
+    title: 'Full-Stack & Database Engineer Intern',
+    points: [
+      'Tuned PostgreSQL queries on a live fintech platform, cutting query latency by 25% and database load by 10%',
+      'Checked query plans in staging and containerized FastAPI services with Docker',
+    ],
+    tags: ['postgresql', 'fastapi', 'docker'],
+  },
+];
 ---
-<BaseLayout title="Projects">
-  <header class="pg-head">
+<BaseLayout title="Projects" description="Projects and experience from Amir Ranjbar: data analysis, visualization and investigative tooling.">
+  <header class="pg-head reveal">
     <h1>Projects</h1>
-    <p class="sub">What I'm building. Focus on data analysis, visualization, and investigative tooling.</p>
+    <p class="sub">What I'm building. Data analysis, visualization and investigative tooling.</p>
   </header>
 
   <section>
     <div class="proj-grid">
-      <div class="proj-card">
-        <div class="proj-card-top">
-          <h3><a href="https://github.com/ax00z/Locktrace/" target="_blank">Locktrace</a></h3>
-          <span class="status status-active">Active</span>
-        </div>
-        <p>
-          Spatial intelligence dashboard that aggregates criminal data, tracks vehicle and bike thefts 
-          across Toronto, and flags temporal anomalies. The idea came from wanting a clean, fast view of 
-          open police data without relying on clunky, bloated GIS portals. Backend handles ingestion and 
-          spatial normalization in Python, frontend renders interactive D3 maps in React.
-        </p>
-        <div class="tags">
-          <span class="tag">python</span>
-          <span class="tag">react</span>
-          <span class="tag">d3.js</span>
-          <span class="tag">postgis</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-card-top">
-          <h3>Threadline</h3>
-          <span class="status status-soon">In progress</span>
-        </div>
-        <p>
-          Investigative analysis platform designed for law enforcement. Takes large
-          communication datasets (tens of thousands of messages across platforms)
-          and maps entity relationships, communication spikes, and named entities.
-          Built on graph theory and NLP, with a focus on chain-of-custody compliance
-          and air-gapped processing.
-        </p>
-        <div class="tags">
-          <span class="tag">next.js</span>
-          <span class="tag">python</span>
-          <span class="tag">NLP</span>
-          <span class="tag">graph theory</span>
-        </div>
-      </div>
+      {projects.map(p => (
+        <article class="proj-card reveal">
+          <div class="proj-card-top">
+            <h3>{p.name} <span class="proj-year">{p.year}</span></h3>
+            <span class:list={['status', p.active ? 'status-active' : 'status-soon']}>
+              {p.active && <span class="pill-dot" aria-hidden="true"></span>}{p.status}
+            </span>
+          </div>
+          <p>{p.body}</p>
+          <div class="tags">{p.tags.map(t => <span class="tag">{t}</span>)}</div>
+          <div class="card-links">
+            {p.links.map(l => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
   <section class="gap-top gap-bot">
-    <div class="section-head">Experience</div>
-    <div class="exp-row">
+    <div class="section-head reveal">Experience</div>
+    {jobs.map(j => (
+      <div class="exp-row reveal">
+        <div>
+          <span class="exp-when">{j.when}</span>
+          <span class="exp-where">{j.where}</span>
+        </div>
+        <div class="exp-detail">
+          <h3>{j.title}</h3>
+          <ul>{j.points.map(pt => <li>{pt}</li>)}</ul>
+          <div class="tags">{j.tags.map(t => <span class="tag">{t}</span>)}</div>
+        </div>
+      </div>
+    ))}
+
+    <div class="section-head reveal gap-top">Education</div>
+    <div class="exp-row reveal">
       <div>
-        <span class="exp-when">May - Sep 2023</span>
-        <span class="exp-where">RWS Group</span>
+        <span class="exp-when">2020 – 2025</span>
+        <span class="exp-where">Toronto Metropolitan University</span>
       </div>
       <div class="exp-detail">
-        <h3>Process Engineer Intern</h3>
+        <h3>BSc (Honours), Computer Science</h3>
         <ul>
-          <li>Automated data cleaning pipelines, improved team throughput by 15%</li>
-          <li>Standardized preprocessing across 12 languages</li>
+          <li>Volunteer CS tutor for algorithms and data structures</li>
+          <li>Member of the TMU CS Students' Association, helping run workshops and events</li>
         </ul>
-        <div class="tags"><span class="tag">python</span><span class="tag">automation</span></div>
-      </div>
-    </div>
-    <div class="exp-row">
-      <div>
-        <span class="exp-when">May - Sep 2022</span>
-        <span class="exp-where">Pyypl</span>
-      </div>
-      <div class="exp-detail">
-        <h3>Systems Intern</h3>
-        <ul>
-          <li>Containerized development environments with Docker</li>
-          <li>Optimized database queries, reduced load times by 25%</li>
-        </ul>
-        <div class="tags"><span class="tag">docker</span><span class="tag">postgresql</span></div>
       </div>
     </div>
   </section>

@@ -7,30 +7,93 @@ const posts = (await getCollection('blog'))
   .sort((a,b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
   .slice(0, 5);
 
-const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+
+const stats = [
+  { value: 25, prefix: '-', suffix: '%', label: 'SQL query latency', note: 'Dubai fintech, PostgreSQL' },
+  { value: 40, prefix: '-', suffix: '%', label: 'Dataset noise', note: '12-language cleaning pipelines' },
+  { value: 90, prefix: '-', suffix: '%', label: 'Report prep time', note: 'Automated pandas reporting' },
+  { value: 3, prefix: '', suffix: '', label: 'Fluent languages', note: 'Arabic, English, Farsi' },
+];
 ---
 
 <BaseLayout title="Amir Ranjbar">
   <section class="hero">
-    <p class="hero-label">Amir Ranjbar</p>
-    <h1>Software developer. Working with data.</h1>
-    <p class="hero-text">
-      Based in Toronto. Interested in data analysis, pattern recognition, and building
-      tools that make sense of large, unstructured information. Currently shipping projects
-      and writing about the process.
+    <div class="hero-top reveal">
+      <p class="hero-label">Amir Ranjbar &middot; Toronto &amp; Dubai</p>
+      <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Open to data analyst roles</span>
+    </div>
+    <h1 class="reveal">Data analyst. I build tools that find patterns in messy data.</h1>
+    <p class="hero-text reveal">
+      Computer Science graduate working with SQL, Python and dashboards. I like the investigative
+      side of data: cleaning messy inputs, connecting records, and turning them into reports people
+      can act on. Fluent in Arabic, English and Farsi.
     </p>
-    <div class="hero-ext">
+    <div class="hero-ext reveal">
       <a href="https://github.com/ax00z" target="_blank" rel="noopener">↗ GitHub</a>
-      <a href="https://linkedin.com/in/amir-ranjbar" target="_blank" rel="noopener">↗ LinkedIn</a>
       <a href="mailto:a77ranjbar@gmail.com">↗ Email</a>
+      <button class="copy-btn" type="button" data-copy="a77ranjbar@gmail.com" aria-live="polite">Copy email</button>
     </div>
   </section>
 
+  <section class="stats reveal" aria-label="Results">
+    {stats.map(s => (
+      <div class="stat">
+        <div class="stat-value">{s.prefix}<span class="count" data-to={s.value}>{s.value}</span>{s.suffix}</div>
+        <div class="stat-label">{s.label}</div>
+        <div class="stat-note">{s.note}</div>
+      </div>
+    ))}
+  </section>
+
   <section class="gap-top">
-    <div class="section-head">Recent writing</div>
+    <div class="section-head reveal">Current projects</div>
+    <div class="proj-grid">
+      <article class="proj-card reveal">
+        <div class="proj-card-top">
+          <h3>Locktrace</h3>
+          <span class="status status-active"><span class="pill-dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <p>Public dashboard of Toronto auto and bicycle thefts from the last three months. A Python scraper pulls Toronto Police open data every day, and a React front end maps it with charts and filterable tables.</p>
+        <div class="tags">
+          <span class="tag">python</span>
+          <span class="tag">react</span>
+          <span class="tag">typescript</span>
+          <span class="tag">github actions</span>
+        </div>
+        <div class="card-links">
+          <a href="https://ax00z.github.io/Locktrace/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a href="https://github.com/ax00z/Locktrace" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </article>
+      <article class="proj-card reveal">
+        <div class="proj-card-top">
+          <h3>Threadline</h3>
+          <span class="status status-soon">In progress</span>
+        </div>
+        <p>Network analysis for seized message exports. Drop in WhatsApp, Telegram or CSV data and get a searchable log, a network graph, entity extraction, anomaly flags and a SQL console.</p>
+        <div class="tags">
+          <span class="tag">python</span>
+          <span class="tag">fastapi</span>
+          <span class="tag">networkx</span>
+          <span class="tag">duckdb</span>
+          <span class="tag">sveltekit</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/ax00z/Threadline" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </article>
+    </div>
+    <div class="hero-ext">
+      <a href="/projects/">Projects and experience →</a>
+    </div>
+  </section>
+
+  <section class="gap-top gap-bot">
+    <div class="section-head reveal">Recent writing</div>
     <div class="posts">
       {posts.map(p => (
-        <a href={`/blog/${p.slug}/`} class="post-row">
+        <a href={`/blog/${p.slug}/`} class="post-row reveal">
           <span class="post-row-title">{p.data.title}</span>
           <span class="post-row-date">{fmt(p.data.date)}</span>
         </a>
@@ -38,36 +101,6 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
     </div>
     <div class="hero-ext">
       <a href="/blog/">All posts →</a>
-    </div>
-  </section>
-
-  <section class="gap-top gap-bot">
-    <div class="section-head">Current projects</div>
-    <div class="proj-grid">
-      <div class="proj-card">
-        <div class="proj-card-top">
-          <h3>Locktrace</h3>
-          <span class="status status-active">Active</span>
-        </div>
-        <p>Spatial intelligence dashboard. Aggregates Toronto police data, tracks vehicle and bike theft hotspots, and flags temporal anomalies. Built with Python, React, PostGIS, and D3.</p>
-        <div class="tags">
-          <span class="tag">data analysis</span>
-          <span class="tag">visualization</span>
-          <span class="tag">python</span>
-        </div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-card-top">
-          <h3>Threadline</h3>
-          <span class="status status-soon">In progress</span>
-        </div>
-        <p>Investigative analysis platform for law enforcement. Processes large communication datasets, maps entity relationships, and surfaces patterns in unstructured text.</p>
-        <div class="tags">
-          <span class="tag">NLP</span>
-          <span class="tag">graph theory</span>
-          <span class="tag">next.js</span>
-        </div>
-      </div>
     </div>
   </section>
 </BaseLayout>
