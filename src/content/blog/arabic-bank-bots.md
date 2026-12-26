@@ -29,3 +29,5 @@ So does a bot that says no in English still say no when you ask the same thing i
 Then I want to build a second version of the bot where the limits are in normal code. The model can ask for a refund of AED 4,500 as nicely as it likes, and the function will still say no.
 
 My guess is that the second version matters far more than a better prompt. We'll see.
+
+*Update, 26 December: this became [SandTrap](https://github.com/ax00z/SandTrap).*
