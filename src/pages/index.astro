@@ -15,9 +15,10 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
     <div>
       <h1 class="hero-name">Amir Ranjbar</h1>
       <p class="hero-text">
-        I'm a data analyst based between <strong>Toronto and Dubai</strong>. I take messy public
-        data and turn it into maps, dashboards and reports people can use. The map here is one
-        of them: every reported car and bike theft in Toronto from Locktrace's latest data.
+        I'm a Computer Science graduate based in <strong>Dubai</strong>. I set up business software,
+        automate manual work and turn messy data into something people can use. I speak Arabic,
+        English and Farsi. The map here is one of my projects: every reported car and bike theft
+        in Toronto from Locktrace's latest data.
       </p>
       <div class="hero-actions">
         <a class="btn" href="mailto:a77ranjbar@gmail.com">Email me</a>
@@ -47,6 +48,24 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
 
     <article class="work-item">
       <div>
+        <h3>Order Desk</h3>
+        <p class="work-stack">Python, FastAPI, Odoo, SQLite, Docker</p>
+        <p>
+          Takes fabric orders by chat and puts them into Odoo. A customer writes in Arabic, English
+          or Arabizi, or sends a voice note. It checks the stock, quotes a price with VAT and sends
+          the invoice once they say yes. Large orders wait for the shop owner.
+        </p>
+        <p>The video is a two minute demo with made-up customers. It has captions and no sound.</p>
+      </div>
+      <figure class="demo">
+        <video controls muted playsinline preload="none" poster="/order-desk.jpg" width="1920" height="1296" aria-label="Order Desk demo: a chat order becoming an Odoo invoice">
+          <source src="/order-desk.mp4" type="video/mp4" />
+        </video>
+      </figure>
+    </article>
+
+    <article class="work-item">
+      <div>
         <h3>Locktrace</h3>
         <p class="work-stack">Python, React, TypeScript, GitHub Actions</p>
         <p>
@@ -71,16 +90,16 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
         <h3>Threadline</h3>
         <p class="work-stack">Python, FastAPI, NetworkX, DuckDB, SvelteKit, Rust</p>
         <p>
-          An analysis tool for seized message exports. Investigators drop in a WhatsApp, Telegram or
-          CSV export and get a searchable message log, a network graph of who talks to whom, and a
-          timeline of each relationship. Still in progress.
+          A tool for making sense of long chat exports. Drop in a WhatsApp, Telegram or CSV export
+          and get a searchable message log, a graph of who talks to whom, and a timeline of each
+          conversation. Still in progress.
         </p>
         <div class="work-links">
           <a href="https://github.com/ax00z/Threadline" target="_blank" rel="noopener">Read the code</a>
         </div>
       </div>
       <ul class="facts">
-        <li>Reads WhatsApp, Telegram and CSV exports from forensic tools</li>
+        <li>Reads WhatsApp, Telegram and CSV exports</li>
         <li>Ranks contacts by centrality and finds communities</li>
         <li>Pulls out phones, emails, amounts, wallets and places</li>
         <li>Flags activity bursts and off-hours messaging</li>
@@ -127,7 +146,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
 
   <section class="contact gap-top gap-bot">
     <h2>Get in touch</h2>
-    <p>Open to data analyst roles in Dubai and Toronto.</p>
+    <p>Open to roles in Dubai: software implementation, customer success, business analysis and data analysis.</p>
     <a class="email-big" href="mailto:a77ranjbar@gmail.com">a77ranjbar@gmail.com</a>
     <div><button class="btn btn-ghost" type="button" data-copy="a77ranjbar@gmail.com">Copy email</button></div>
   </section>

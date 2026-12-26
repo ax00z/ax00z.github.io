@@ -3,6 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = [
   {
+    name: 'Order Desk',
+    status: 'Demo',
+    active: false,
+    year: '2026',
+    body: 'Takes fabric orders by chat and puts them into Odoo. It reads Arabic, English and Arabizi, plus voice notes, checks live stock, quotes with VAT and sends the invoice once the customer confirms. The shop owner gets a page to approve large orders, answer questions and hand over deliveries.',
+    tags: ['python', 'fastapi', 'odoo', 'sqlite', 'docker'],
+    links: [{ label: 'Watch the demo', href: '/order-desk.mp4' }],
+  },
+  {
     name: 'Locktrace',
     status: 'Live',
     active: true,
@@ -19,7 +28,7 @@ const projects = [
     status: 'In progress',
     active: false,
     year: '2026',
-    body: 'Network analysis and timeline reconstruction for seized communication datasets. It parses WhatsApp, Telegram and CSV exports, then builds a searchable message log, a network graph with centrality and community detection, entity extraction, anomaly flags (bursts, off-hours messaging) and a DuckDB SQL console. Every message is hash-chained so tampering can be detected.',
+    body: 'Makes long chat exports easier to work through. It reads WhatsApp, Telegram and CSV exports, then builds a searchable message log, a network graph with centrality and community detection, entity extraction, anomaly flags (bursts, off-hours messaging) and a DuckDB SQL console. Every message is hash-chained so tampering can be detected.',
     tags: ['python', 'fastapi', 'networkx', 'duckdb', 'sveltekit', 'rust'],
     links: [{ label: 'Code', href: 'https://github.com/ax00z/Threadline' }],
   },
@@ -58,10 +67,10 @@ const jobs = [
   },
 ];
 ---
-<BaseLayout title="Projects" description="Projects and experience from Amir Ranjbar: data analysis, visualization and investigative tooling.">
+<BaseLayout title="Projects" description="Projects and experience from Amir Ranjbar: business software, automation and data analysis.">
   <header class="pg-head reveal">
     <h1>Projects</h1>
-    <p class="sub">What I'm building. Data analysis, visualization and investigative tooling.</p>
+    <p class="sub">What I'm building. Business software, automation and data analysis.</p>
   </header>
 
   <section>

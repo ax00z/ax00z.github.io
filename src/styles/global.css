@@ -231,6 +231,7 @@ pre code { background: none; padding: 0; }
 .work-links { display: flex; gap: 1.25rem; font-size: 0.95rem; }
 .work-stack { font-size: 0.9rem; color: var(--text-3); margin-bottom: 1rem; }
 
+.demo video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; }
 .hours figcaption { font-size: 0.85rem; color: var(--text-3); margin-top: 0.6rem; }
 .hours svg { width: 100%; height: auto; display: block; }
 
