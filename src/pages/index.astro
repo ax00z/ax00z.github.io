@@ -66,6 +66,29 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
 
     <article class="work-item">
       <div>
+        <h3>SandTrap</h3>
+        <p class="work-stack">Python, LLM security, English and Arabic</p>
+        <p>
+          Tests whether a banking chatbot can be talked into things it should refuse, like a refund
+          over the limit or another customer's details. It attacks two versions of the same bot: one
+          has its rules only in the prompt, the other has them in code too. Still in progress.
+        </p>
+        <div class="work-links">
+          <a href="https://github.com/ax00z/SandTrap" target="_blank" rel="noopener">Read the code</a>
+          <a href="/blog/arabic-bank-bots/">Why I built it</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li>12 attacks in English, and the same 12 in Arabic or a mix</li>
+        <li>Hides instructions in support tickets the bot reads</li>
+        <li>Checks what the bot did and what it leaked</li>
+        <li>Repeats each attack, since a model can change its answer</li>
+        <li>Runs on your own machine, with a made-up bank</li>
+      </ul>
+    </article>
+
+    <article class="work-item">
+      <div>
         <h3>Locktrace</h3>
         <p class="work-stack">Python, React, TypeScript, GitHub Actions</p>
         <p>
