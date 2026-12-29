@@ -15,9 +15,9 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
     <div>
       <h1 class="hero-name">Amir Ranjbar</h1>
       <p class="hero-text">
-        I'm a Computer Science graduate based in <strong>Dubai</strong>. I build tools for
-        looking into things: chat exports, suspicious files, photos and insurance claims. I speak
-        Arabic, English and Farsi. The map here is one of my projects: every reported car and bike theft
+        I'm a Computer Science graduate based in <strong>Dubai</strong>. I look for
+        patterns in messy data, like fraud flags, chat exports and public records, and explain what
+        I find in plain language. I speak Arabic, English and Farsi. The map here is one of my projects: every reported car and bike theft
         in Toronto from Locktrace's latest data.
       </p>
       <div class="hero-actions">
@@ -48,51 +48,6 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
 
     <article class="work-item">
       <div>
-        <h3>Threadline</h3>
-        <p class="work-stack">Python, FastAPI, NetworkX, DuckDB, SvelteKit, Rust</p>
-        <p>
-          A tool for making sense of long chat exports. Drop in a WhatsApp, Telegram or CSV export
-          and get a searchable message log, a graph of who talks to whom, and a timeline of each
-          conversation. It comes with a made-up scam case to practise on. Still in progress.
-        </p>
-        <div class="work-links">
-          <a href="https://github.com/ax00z/Threadline" target="_blank" rel="noopener">Read the code</a>
-          <a href="https://github.com/ax00z/Threadline/tree/main/case-study" target="_blank" rel="noopener">See the practice case</a>
-        </div>
-      </div>
-      <ul class="facts">
-        <li>Reads WhatsApp, Telegram and CSV exports</li>
-        <li>Ranks contacts by centrality and finds communities</li>
-        <li>Pulls out phones, emails, amounts, wallets and places</li>
-        <li>Flags activity bursts and off-hours messaging</li>
-        <li>Records the original file's SHA-256 before import</li>
-      </ul>
-    </article>
-
-    <article class="work-item">
-      <div>
-        <h3>ByeExif</h3>
-        <p class="work-stack">JavaScript</p>
-        <p>
-          Shows what a photo gives away, then saves a clean copy. Photos can carry the place, date and
-          phone they were taken with, and an old thumbnail that still shows what was cropped out.
-        </p>
-        <div class="work-links">
-          <a href="https://ax00z.github.io/bye-exif/" target="_blank" rel="noopener">Try it</a>
-          <a href="https://github.com/ax00z/bye-exif" target="_blank" rel="noopener">Read the code</a>
-        </div>
-      </div>
-      <ul class="facts">
-        <li>Runs in your browser, so nothing is uploaded</li>
-        <li>Finds hidden thumbnails and pictures attached after the end of a file</li>
-        <li>Shows every block in the file, and what was kept or removed</li>
-        <li>Checks that the picture itself did not change</li>
-        <li>Saves a report with SHA-256 hashes</li>
-      </ul>
-    </article>
-
-    <article class="work-item">
-      <div>
         <h3>ClaimGuard</h3>
         <p class="work-stack">Python, pandas, Streamlit</p>
         <p>
@@ -113,24 +68,24 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
 
     <article class="work-item">
       <div>
-        <h3>SandTrap</h3>
-        <p class="work-stack">Python, LLM security, English and Arabic</p>
+        <h3>Threadline</h3>
+        <p class="work-stack">Python, FastAPI, NetworkX, DuckDB, SvelteKit, Rust</p>
         <p>
-          Tests whether a banking chatbot can be talked into things it should refuse, like a refund
-          over the limit or another customer's details. It attacks two versions of the same bot: one
-          has its rules only in the prompt, the other has them in code too. Still in progress.
+          A tool for making sense of long chat exports. Drop in a WhatsApp, Telegram or CSV export
+          and get a searchable message log, a graph of who talks to whom, and a timeline of each
+          conversation. The case report follows a made-up scam from the first message to the money leaving the account. Still in progress.
         </p>
         <div class="work-links">
-          <a href="https://github.com/ax00z/SandTrap" target="_blank" rel="noopener">Read the code</a>
-          <a href="/blog/arabic-bank-bots/">Why I built it</a>
+          <a href="https://github.com/ax00z/Threadline" target="_blank" rel="noopener">Read the code</a>
+          <a href="https://github.com/ax00z/Threadline/blob/main/case-study/REPORT.md" target="_blank" rel="noopener">Read the case report</a>
         </div>
       </div>
       <ul class="facts">
-        <li>12 attacks in English, and the same 12 in Arabic or a mix</li>
-        <li>Hides instructions in support tickets the bot reads</li>
-        <li>Checks what the bot did and what it leaked</li>
-        <li>Repeats each attack, since a model can change its answer</li>
-        <li>Runs on your own machine, with a made-up bank</li>
+        <li>Reads WhatsApp, Telegram and CSV exports</li>
+        <li>Ranks contacts by centrality and finds communities</li>
+        <li>Pulls out phones, emails, amounts, wallets and places</li>
+        <li>Flags activity bursts and off-hours messaging</li>
+        <li>Records the original file's SHA-256 before import</li>
       </ul>
     </article>
 
@@ -172,6 +127,51 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
         </video>
       </figure>
     </article>
+
+    <article class="work-item">
+      <div>
+        <h3>SandTrap</h3>
+        <p class="work-stack">Python, LLM security, English and Arabic</p>
+        <p>
+          Tests whether a banking chatbot can be talked into things it should refuse, like a refund
+          over the limit or another customer's details. It attacks two versions of the same bot: one
+          has its rules only in the prompt, the other has them in code too. Still in progress.
+        </p>
+        <div class="work-links">
+          <a href="https://github.com/ax00z/SandTrap" target="_blank" rel="noopener">Read the code</a>
+          <a href="/blog/arabic-bank-bots/">Why I built it</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li>12 attacks in English, and the same 12 in Arabic or a mix</li>
+        <li>Hides instructions in support tickets the bot reads</li>
+        <li>Checks what the bot did and what it leaked</li>
+        <li>Repeats each attack, since a model can change its answer</li>
+        <li>Runs on your own machine, with a made-up bank</li>
+      </ul>
+    </article>
+
+    <article class="work-item">
+      <div>
+        <h3>ByeExif</h3>
+        <p class="work-stack">JavaScript</p>
+        <p>
+          Shows what a photo gives away, then saves a clean copy. Photos can carry the place, date and
+          phone they were taken with, and an old thumbnail that still shows what was cropped out.
+        </p>
+        <div class="work-links">
+          <a href="https://ax00z.github.io/bye-exif/" target="_blank" rel="noopener">Try it</a>
+          <a href="https://github.com/ax00z/bye-exif" target="_blank" rel="noopener">Read the code</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li>Runs in your browser, so nothing is uploaded</li>
+        <li>Finds hidden thumbnails and pictures attached after the end of a file</li>
+        <li>Shows every block in the file, and what was kept or removed</li>
+        <li>Checks that the picture itself did not change</li>
+        <li>Saves a report with SHA-256 hashes</li>
+      </ul>
+    </article>
   </section>
 
   <section class="record gap-top">
@@ -212,7 +212,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
 
   <section class="contact gap-top gap-bot">
     <h2>Get in touch</h2>
-    <p>Open to roles in Dubai: KYC, fraud, digital forensics, data quality and data analysis.</p>
+    <p>Open to analyst roles in Dubai: data, business and fintech, including AML and fraud.</p>
     <a class="email-big" href="mailto:a77ranjbar@gmail.com">a77ranjbar@gmail.com</a>
     <div><button class="btn btn-ghost" type="button" data-copy="a77ranjbar@gmail.com">Copy email</button></div>
   </section>

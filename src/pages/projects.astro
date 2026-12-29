@@ -3,30 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = [
   {
-    name: 'Threadline',
-    status: 'In progress',
-    active: false,
-    year: '2026',
-    body: 'Makes long chat exports easier to work through. It reads WhatsApp, Telegram and CSV exports, then builds a searchable message log, a network graph with centrality and community detection, entity extraction, anomaly flags (bursts, off-hours messaging) and a DuckDB SQL console. It records the original file\'s SHA-256 and hash-chains the messages, so changes made after import can be detected. It comes with a made-up scam case to practise on.',
-    tags: ['python', 'fastapi', 'networkx', 'duckdb', 'sveltekit', 'rust'],
-    links: [
-      { label: 'Code', href: 'https://github.com/ax00z/Threadline' },
-      { label: 'Practice case', href: 'https://github.com/ax00z/Threadline/tree/main/case-study' },
-    ],
-  },
-  {
-    name: 'ByeExif',
-    status: 'Live',
-    active: true,
-    year: '2026',
-    body: 'Shows what a photo gives away, like where and when it was taken, then saves a clean copy. It also finds old thumbnails that still show what was cropped out, and pictures attached after the end of a file. It runs in the browser, so nothing is uploaded, and it can save a report with SHA-256 hashes.',
-    tags: ['javascript', 'digital forensics', 'privacy'],
-    links: [
-      { label: 'Try it', href: 'https://ax00z.github.io/bye-exif/' },
-      { label: 'Code', href: 'https://github.com/ax00z/bye-exif' },
-    ],
-  },
-  {
     name: 'ClaimGuard',
     status: 'Demo',
     active: false,
@@ -38,26 +14,15 @@ const projects = [
     ],
   },
   {
-    name: 'Prust',
+    name: 'Threadline',
     status: 'In progress',
     active: false,
     year: '2026',
-    body: 'Checks Windows programs for suspicious traits without running them. It reads the file structure, calculates hashes, compares them with LOLDrivers, a public list of vulnerable and malicious drivers, and scores what it finds. It can check one file or a whole folder.',
-    tags: ['rust', 'malware triage', 'windows'],
+    body: 'Makes long chat exports easier to work through. It reads WhatsApp, Telegram and CSV exports, then builds a searchable message log, a network graph with centrality and community detection, entity extraction, anomaly flags (bursts, off-hours messaging) and a DuckDB SQL console. It records the original file\'s SHA-256 and hash-chains the messages, so changes made after import can be detected. The case report follows a made-up scam from the first message to the money leaving the account.',
+    tags: ['python', 'fastapi', 'networkx', 'duckdb', 'sveltekit', 'rust'],
     links: [
-      { label: 'Code', href: 'https://github.com/ax00z/Prust' },
-    ],
-  },
-  {
-    name: 'SandTrap',
-    status: 'In progress',
-    active: false,
-    year: '2026',
-    body: 'Tests whether a banking chatbot can be talked into things it should refuse, like a refund over the limit or another customer\'s details. It runs 12 attacks in English and the same 12 in Arabic or a mix, against a made-up bank. One bot has its rules only in the prompt, the other has them in code too. It checks what each bot did and whether its reply leaked anything, and shows the results in a local workbench.',
-    tags: ['python', 'llm security', 'arabic', 'red teaming'],
-    links: [
-      { label: 'Code', href: 'https://github.com/ax00z/SandTrap' },
-      { label: 'Why I built it', href: '/blog/arabic-bank-bots/' },
+      { label: 'Code', href: 'https://github.com/ax00z/Threadline' },
+      { label: 'Case report', href: 'https://github.com/ax00z/Threadline/blob/main/case-study/REPORT.md' },
     ],
   },
   {
@@ -80,6 +45,41 @@ const projects = [
     body: 'Takes fabric orders by chat and puts them into Odoo. It reads Arabic, English and Arabizi, plus voice notes, checks live stock, quotes with VAT and sends the invoice once the customer confirms. The shop owner gets a page to approve large orders, answer questions and hand over deliveries.',
     tags: ['python', 'fastapi', 'odoo', 'sqlite', 'docker'],
     links: [{ label: 'Watch the demo', href: '/order-desk.mp4' }],
+  },
+  {
+    name: 'SandTrap',
+    status: 'In progress',
+    active: false,
+    year: '2026',
+    body: 'Tests whether a banking chatbot can be talked into things it should refuse, like a refund over the limit or another customer\'s details. It runs 12 attacks in English and the same 12 in Arabic or a mix, against a made-up bank. One bot has its rules only in the prompt, the other has them in code too. It checks what each bot did and whether its reply leaked anything, and shows the results in a local workbench.',
+    tags: ['python', 'llm security', 'arabic', 'red teaming'],
+    links: [
+      { label: 'Code', href: 'https://github.com/ax00z/SandTrap' },
+      { label: 'Why I built it', href: '/blog/arabic-bank-bots/' },
+    ],
+  },
+  {
+    name: 'ByeExif',
+    status: 'Live',
+    active: true,
+    year: '2026',
+    body: 'Shows what a photo gives away, like where and when it was taken, then saves a clean copy. It also finds old thumbnails that still show what was cropped out, and pictures attached after the end of a file. It runs in the browser, so nothing is uploaded, and it can save a report with SHA-256 hashes.',
+    tags: ['javascript', 'digital forensics', 'privacy'],
+    links: [
+      { label: 'Try it', href: 'https://ax00z.github.io/bye-exif/' },
+      { label: 'Code', href: 'https://github.com/ax00z/bye-exif' },
+    ],
+  },
+  {
+    name: 'Prust',
+    status: 'In progress',
+    active: false,
+    year: '2026',
+    body: 'Checks Windows programs for suspicious traits without running them. It reads the file structure, calculates hashes, compares them with LOLDrivers, a public list of vulnerable and malicious drivers, and scores what it finds. It can check one file or a whole folder.',
+    tags: ['rust', 'malware triage', 'windows'],
+    links: [
+      { label: 'Code', href: 'https://github.com/ax00z/Prust' },
+    ],
   },
 ];
 
@@ -116,10 +116,10 @@ const jobs = [
   },
 ];
 ---
-<BaseLayout title="Projects" description="Projects and experience from Amir Ranjbar: investigation tools, data quality and automation.">
+<BaseLayout title="Projects" description="Projects and experience from Amir Ranjbar: fraud and data analysis, automation and digital forensics.">
   <header class="pg-head reveal">
     <h1>Projects</h1>
-    <p class="sub">What I'm building. Investigation tools first, then data and automation.</p>
+    <p class="sub">What I'm building. Fraud and data analysis first, then automation and digital forensics.</p>
   </header>
 
   <section>
