@@ -5,6 +5,8 @@ date: "2025-12-08"
 tags: ["projects", "docker", "security"]
 ---
 
+*Update, December 2026: ByeExif has since been rebuilt, and the code no longer matches this post. It now runs in your browser, with no Python or Docker. [Try it here](https://ax00z.github.io/bye-exif/).*
+
 I take a photo on my phone, send it to someone, and that image carries a surprising amount of metadata with it. GPS coordinates, device model, timestamps, sometimes even the software version. Most people don't think about this, but it's a real privacy concern, especially if you're posting images publicly.
 
 I wanted a simple tool that strips all of that out. No complicated UI, no cloud service, just a utility I can run locally. That's `bye-exif`.

@@ -3,13 +3,50 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = [
   {
-    name: 'Order Desk',
+    name: 'Threadline',
+    status: 'In progress',
+    active: false,
+    year: '2026',
+    body: 'Makes long chat exports easier to work through. It reads WhatsApp, Telegram and CSV exports, then builds a searchable message log, a network graph with centrality and community detection, entity extraction, anomaly flags (bursts, off-hours messaging) and a DuckDB SQL console. It records the original file\'s SHA-256 and hash-chains the messages, so changes made after import can be detected. It comes with a made-up scam case to practise on.',
+    tags: ['python', 'fastapi', 'networkx', 'duckdb', 'sveltekit', 'rust'],
+    links: [
+      { label: 'Code', href: 'https://github.com/ax00z/Threadline' },
+      { label: 'Practice case', href: 'https://github.com/ax00z/Threadline/tree/main/case-study' },
+    ],
+  },
+  {
+    name: 'ByeExif',
+    status: 'Live',
+    active: true,
+    year: '2026',
+    body: 'Shows what a photo gives away, like where and when it was taken, then saves a clean copy. It also finds old thumbnails that still show what was cropped out, and pictures attached after the end of a file. It runs in the browser, so nothing is uploaded, and it can save a report with SHA-256 hashes.',
+    tags: ['javascript', 'digital forensics', 'privacy'],
+    links: [
+      { label: 'Try it', href: 'https://ax00z.github.io/bye-exif/' },
+      { label: 'Code', href: 'https://github.com/ax00z/bye-exif' },
+    ],
+  },
+  {
+    name: 'ClaimGuard',
     status: 'Demo',
     active: false,
     year: '2026',
-    body: 'Takes fabric orders by chat and puts them into Odoo. It reads Arabic, English and Arabizi, plus voice notes, checks live stock, quotes with VAT and sends the invoice once the customer confirms. The shop owner gets a page to approve large orders, answer questions and hand over deliveries.',
-    tags: ['python', 'fastapi', 'odoo', 'sqlite', 'docker'],
-    links: [{ label: 'Watch the demo', href: '/order-desk.mp4' }],
+    body: 'Checks car insurance claims against 12 fraud rules and gives a written reason for every flag. On 1,000 made-up claims it flags 67% of the fraud, but also 49% of the other claims, so the next step is fewer false alarms.',
+    tags: ['python', 'pandas', 'streamlit', 'fraud rules'],
+    links: [
+      { label: 'Code', href: 'https://github.com/ax00z/claimguard' },
+    ],
+  },
+  {
+    name: 'Prust',
+    status: 'In progress',
+    active: false,
+    year: '2026',
+    body: 'Checks Windows programs for suspicious traits without running them. It reads the file structure, calculates hashes, compares them with LOLDrivers, a public list of vulnerable and malicious drivers, and scores what it finds. It can check one file or a whole folder.',
+    tags: ['rust', 'malware triage', 'windows'],
+    links: [
+      { label: 'Code', href: 'https://github.com/ax00z/Prust' },
+    ],
   },
   {
     name: 'SandTrap',
@@ -36,13 +73,13 @@ const projects = [
     ],
   },
   {
-    name: 'Threadline',
-    status: 'In progress',
+    name: 'Order Desk',
+    status: 'Demo',
     active: false,
     year: '2026',
-    body: 'Makes long chat exports easier to work through. It reads WhatsApp, Telegram and CSV exports, then builds a searchable message log, a network graph with centrality and community detection, entity extraction, anomaly flags (bursts, off-hours messaging) and a DuckDB SQL console. Every message is hash-chained so tampering can be detected.',
-    tags: ['python', 'fastapi', 'networkx', 'duckdb', 'sveltekit', 'rust'],
-    links: [{ label: 'Code', href: 'https://github.com/ax00z/Threadline' }],
+    body: 'Takes fabric orders by chat and puts them into Odoo. It reads Arabic, English and Arabizi, plus voice notes, checks live stock, quotes with VAT and sends the invoice once the customer confirms. The shop owner gets a page to approve large orders, answer questions and hand over deliveries.',
+    tags: ['python', 'fastapi', 'odoo', 'sqlite', 'docker'],
+    links: [{ label: 'Watch the demo', href: '/order-desk.mp4' }],
   },
 ];
 
@@ -50,10 +87,11 @@ const jobs = [
   {
     when: 'May 2025 – June 2026',
     where: 'RWS Group / TrainAI',
-    title: 'Multilingual AI & LLM Evaluation Specialist (Freelance)',
+    title: 'Data Quality and AI Evaluation Specialist (Freelance)',
     points: [
-      'Reviewed high-volume datasets against strict quality rules in Arabic, English and Farsi',
-      'Logged recurring errors and edge cases to make the data more reliable',
+      'Rated AI answers in Arabic, English and Farsi against written guidelines',
+      'Labelled data, and checked translations, transcripts and facts for errors',
+      'Logged recurring errors and unclear cases',
     ],
     tags: ['data quality', 'arabic', 'farsi'],
   },
@@ -62,8 +100,7 @@ const jobs = [
     where: 'RWS Group',
     title: 'Natural Language Processing Engineer Intern',
     points: [
-      'Built Python cleaning pipelines for data in 12 languages, cutting dataset noise by 40%',
-      'Automated text extraction and intake, raising team throughput by 15%',
+      'Wrote Python scripts to collect and clean text data in 12 languages, replacing repetitive manual steps',
     ],
     tags: ['python', 'automation'],
   },
@@ -72,17 +109,17 @@ const jobs = [
     where: 'Pyypl (Dubai)',
     title: 'Full-Stack & Database Engineer Intern',
     points: [
-      'Tuned PostgreSQL queries on a live fintech platform, cutting query latency by 25% and database load by 10%',
-      'Checked query plans in staging and containerized FastAPI services with Docker',
+      'Worked on PostgreSQL queries that used payment transaction data, and helped speed up slow ones',
+      'Checked query results in staging before releases',
     ],
-    tags: ['postgresql', 'fastapi', 'docker'],
+    tags: ['postgresql'],
   },
 ];
 ---
-<BaseLayout title="Projects" description="Projects and experience from Amir Ranjbar: business software, automation and data analysis.">
+<BaseLayout title="Projects" description="Projects and experience from Amir Ranjbar: investigation tools, data quality and automation.">
   <header class="pg-head reveal">
     <h1>Projects</h1>
-    <p class="sub">What I'm building. Business software, automation and data analysis.</p>
+    <p class="sub">What I'm building. Investigation tools first, then data and automation.</p>
   </header>
 
   <section>

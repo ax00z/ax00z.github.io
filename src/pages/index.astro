@@ -15,9 +15,9 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
     <div>
       <h1 class="hero-name">Amir Ranjbar</h1>
       <p class="hero-text">
-        I'm a Computer Science graduate based in <strong>Dubai</strong>. I set up business software,
-        automate manual work and turn messy data into something people can use. I speak Arabic,
-        English and Farsi. The map here is one of my projects: every reported car and bike theft
+        I'm a Computer Science graduate based in <strong>Dubai</strong>. I build tools for
+        looking into things: chat exports, suspicious files, photos and insurance claims. I speak
+        Arabic, English and Farsi. The map here is one of my projects: every reported car and bike theft
         in Toronto from Locktrace's latest data.
       </p>
       <div class="hero-actions">
@@ -48,20 +48,67 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
 
     <article class="work-item">
       <div>
-        <h3>Order Desk</h3>
-        <p class="work-stack">Python, FastAPI, Odoo, SQLite, Docker</p>
+        <h3>Threadline</h3>
+        <p class="work-stack">Python, FastAPI, NetworkX, DuckDB, SvelteKit, Rust</p>
         <p>
-          Takes fabric orders by chat and puts them into Odoo. A customer writes in Arabic, English
-          or Arabizi, or sends a voice note. It checks the stock, quotes a price with VAT and sends
-          the invoice once they say yes. Large orders wait for the shop owner.
+          A tool for making sense of long chat exports. Drop in a WhatsApp, Telegram or CSV export
+          and get a searchable message log, a graph of who talks to whom, and a timeline of each
+          conversation. It comes with a made-up scam case to practise on. Still in progress.
         </p>
-        <p>The video is a 90 second demo with made-up customers. It has captions and no sound.</p>
+        <div class="work-links">
+          <a href="https://github.com/ax00z/Threadline" target="_blank" rel="noopener">Read the code</a>
+          <a href="https://github.com/ax00z/Threadline/tree/main/case-study" target="_blank" rel="noopener">See the practice case</a>
+        </div>
       </div>
-      <figure class="demo">
-        <video controls muted playsinline preload="none" poster="/order-desk.jpg" width="1920" height="1296" aria-label="Order Desk demo: a chat order becoming an Odoo invoice">
-          <source src="/order-desk.mp4" type="video/mp4" />
-        </video>
-      </figure>
+      <ul class="facts">
+        <li>Reads WhatsApp, Telegram and CSV exports</li>
+        <li>Ranks contacts by centrality and finds communities</li>
+        <li>Pulls out phones, emails, amounts, wallets and places</li>
+        <li>Flags activity bursts and off-hours messaging</li>
+        <li>Records the original file's SHA-256 before import</li>
+      </ul>
+    </article>
+
+    <article class="work-item">
+      <div>
+        <h3>ByeExif</h3>
+        <p class="work-stack">JavaScript</p>
+        <p>
+          Shows what a photo gives away, then saves a clean copy. Photos can carry the place, date and
+          phone they were taken with, and an old thumbnail that still shows what was cropped out.
+        </p>
+        <div class="work-links">
+          <a href="https://ax00z.github.io/bye-exif/" target="_blank" rel="noopener">Try it</a>
+          <a href="https://github.com/ax00z/bye-exif" target="_blank" rel="noopener">Read the code</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li>Runs in your browser, so nothing is uploaded</li>
+        <li>Finds hidden thumbnails and pictures attached after the end of a file</li>
+        <li>Shows every block in the file, and what was kept or removed</li>
+        <li>Checks that the picture itself did not change</li>
+        <li>Saves a report with SHA-256 hashes</li>
+      </ul>
+    </article>
+
+    <article class="work-item">
+      <div>
+        <h3>ClaimGuard</h3>
+        <p class="work-stack">Python, pandas, Streamlit</p>
+        <p>
+          Checks car insurance claims against 12 fraud rules and explains every flag, so a person can
+          decide what to look at first. The 1,000 claims are made up.
+        </p>
+        <div class="work-links">
+          <a href="https://github.com/ax00z/claimguard" target="_blank" rel="noopener">Read the code</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li>Flags odd amounts, timing and missing paperwork</li>
+        <li>Gives each flag a severity and a written reason</li>
+        <li>Flags 67% of the fraud, but also 49% of the other claims</li>
+        <li>So the next step is fewer false alarms</li>
+      </ul>
     </article>
 
     <article class="work-item">
@@ -110,24 +157,20 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
 
     <article class="work-item">
       <div>
-        <h3>Threadline</h3>
-        <p class="work-stack">Python, FastAPI, NetworkX, DuckDB, SvelteKit, Rust</p>
+        <h3>Order Desk</h3>
+        <p class="work-stack">Python, FastAPI, Odoo, SQLite, Docker</p>
         <p>
-          A tool for making sense of long chat exports. Drop in a WhatsApp, Telegram or CSV export
-          and get a searchable message log, a graph of who talks to whom, and a timeline of each
-          conversation. Still in progress.
+          Takes fabric orders by chat and puts them into Odoo. A customer writes in Arabic, English
+          or Arabizi, or sends a voice note. It checks the stock, quotes a price with VAT and sends
+          the invoice once they say yes. Large orders wait for the shop owner.
         </p>
-        <div class="work-links">
-          <a href="https://github.com/ax00z/Threadline" target="_blank" rel="noopener">Read the code</a>
-        </div>
+        <p>The video is a 90 second demo with made-up customers. It has captions and no sound.</p>
       </div>
-      <ul class="facts">
-        <li>Reads WhatsApp, Telegram and CSV exports</li>
-        <li>Ranks contacts by centrality and finds communities</li>
-        <li>Pulls out phones, emails, amounts, wallets and places</li>
-        <li>Flags activity bursts and off-hours messaging</li>
-        <li>Hash-chains every message so tampering shows up</li>
-      </ul>
+      <figure class="demo">
+        <video controls muted playsinline preload="none" poster="/order-desk.jpg" width="1920" height="1296" aria-label="Order Desk demo: a chat order becoming an Odoo invoice">
+          <source src="/order-desk.mp4" type="video/mp4" />
+        </video>
+      </figure>
     </article>
   </section>
 
@@ -136,15 +179,15 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
     <ul class="record-list">
       <li>
         <span class="record-year">2025 to 2026</span>
-        <span><b>RWS Group / TrainAI</b><span class="what">Freelance data quality work. Reviewed high-volume datasets in Arabic, English and Farsi against strict quality rules.</span></span>
+        <span><b>RWS Group / TrainAI</b><span class="what">Freelance data quality work. Rated AI answers, labelled data and checked translations in Arabic, English and Farsi against written guidelines.</span></span>
       </li>
       <li>
         <span class="record-year">2023</span>
-        <span><b>RWS Group</b><span class="what">NLP engineer intern. Built Python cleaning pipelines for 12 languages that cut dataset noise by <span class="num">40%</span>.</span></span>
+        <span><b>RWS Group</b><span class="what">NLP engineer intern. Wrote Python scripts to collect and clean text data in 12 languages.</span></span>
       </li>
       <li>
         <span class="record-year">2022</span>
-        <span><b>Pyypl, Dubai</b><span class="what">Full-stack and database intern at a fintech. Tuned PostgreSQL queries to cut latency by <span class="num">25%</span> and database load by <span class="num">10%</span>.</span></span>
+        <span><b>Pyypl, Dubai</b><span class="what">Full-stack and database intern at a fintech. Worked on PostgreSQL queries that used payment transaction data, and helped speed up slow ones.</span></span>
       </li>
       <li>
         <span class="record-year">2020 to 2025</span>
@@ -169,7 +212,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC', mo
 
   <section class="contact gap-top gap-bot">
     <h2>Get in touch</h2>
-    <p>Open to roles in Dubai: software implementation, customer success, business analysis and data analysis.</p>
+    <p>Open to roles in Dubai: KYC, fraud, digital forensics, data quality and data analysis.</p>
     <a class="email-big" href="mailto:a77ranjbar@gmail.com">a77ranjbar@gmail.com</a>
     <div><button class="btn btn-ghost" type="button" data-copy="a77ranjbar@gmail.com">Copy email</button></div>
   </section>
